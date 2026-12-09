@@ -73,7 +73,7 @@ export function About() {
               <InfoCard
                 icon={<Calendar className="h-6 w-6" />}
                 title="Age"
-                value="19 Years Old"
+                value="20 Years Old"
                 delay={300}
                 isVisible={isVisible}
               />
