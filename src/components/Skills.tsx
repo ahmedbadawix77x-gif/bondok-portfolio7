@@ -8,7 +8,7 @@ import {
   Type,
   Droplet,
 } from "lucide-react";
-import psIcon from "@/assets/icons/ادوبي فوتوشوب.jpg";
+import psIcon from "@/assets/icons/adobe-photoshop.jpg";
 import aiIcon from "@/assets/icons/adobe-illustrator-8515160_640.png";
 
 type Skill = {

@@ -1,4 +1,5 @@
 import { Mail, Download, Play } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.jpg";
 
@@ -77,10 +78,10 @@ export function Hero() {
                   text-white text-base font-bold shadow-xl transition-all duration-500 hover:scale-[1.03]"
                   asChild
                 >
-                  <a href="#contact" className="gap-2">
+                  <Link to="/contact" className="gap-2">
                     <Mail className="h-5 w-5" />
                     Start a Project
-                  </a>
+                  </Link>
                 </Button>
               </div>
 
@@ -93,10 +94,10 @@ export function Hero() {
                   transition-all duration-500 hover:scale-[1.03]"
                   asChild
                 >
-                  <a href="#portfolio">
+                  <Link to="/work">
                     <Download className="mr-2 h-5 w-5 text-primary group-hover:animate-bounce" />
-                    Get Portfolio
-                  </a>
+                    View Work
+                  </Link>
                 </Button>
                 <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary rounded-full transition-all duration-500 group-hover:w-[60%]" />
               </div>
@@ -149,8 +150,8 @@ export function Hero() {
       </div>
 
       {/* Scroll Indicator */}
-      <a
-        href="#about"
+      <Link
+        to="/about"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center
         gap-3 text-muted-foreground/30 hover:text-primary transition-all group animate-fade-up delay-1000"
       >
@@ -158,7 +159,7 @@ export function Hero() {
         <div className="relative w-6 h-10 rounded-full border border-white/5 flex justify-center p-1">
           <div className="w-1 h-2 bg-primary/40 rounded-full animate-bounce" />
         </div>
-      </a>
+      </Link>
     </section>
   );
 }

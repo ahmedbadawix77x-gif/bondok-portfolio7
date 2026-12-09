@@ -1,4 +1,5 @@
-import { Heart, Instagram, Facebook, Mail } from "lucide-react";
+import { Instagram, Facebook, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,12 +9,7 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo */}
-          <a
-            href="#home"
-            className="text-2xl font-display font-bold gradient-text hover:opacity-90 transition"
-          >
-            Bondok<span className="text-primary"></span>
-          </a>
+          <Link to="/" aria-label="Bondok - home"><img src="/logo-white.svg" alt="Bondok" className="h-16 w-auto" height={64} /></Link>
 
           {/* Social Links */}
           <div className="flex items-center gap-5">
@@ -55,6 +51,14 @@ export function Footer() {
               Be
             </a>
           </div>
+        </div>
+        <div className="mt-10 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
+          <span>© {currentYear} Bondok. All rights reserved.</span>
+          <span>
+            <a href="#" className="hover:text-primary transition-colors">تصميم وتنفيذ: أحمد بدوي</a>
+            {" · "}
+            <a href="https://wa.me/201005527719" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">WhatsApp</a>
+          </span>
         </div>
       </div>
     </footer>

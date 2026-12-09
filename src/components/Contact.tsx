@@ -181,15 +181,15 @@ function ContactItem({
   href?: string;
 }) {
   const content = (
-    <div className="group flex items-center gap-6 p-6 rounded-[2rem] bg-white/[0.03] border border-white/5 
+    <div className="group flex items-center gap-4 sm:gap-6 p-4 sm:p-6 rounded-[2rem] bg-white/[0.03] border border-white/5 
       hover:bg-white/[0.07] hover:border-white/10 transition-all duration-500">
       <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary 
         group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-glow-sm">
         {icon}
       </div>
-      <div>
+      <div className="min-w-0">
         <p className="text-xs uppercase tracking-widest text-muted-foreground/60 font-bold mb-1">{label}</p>
-        <p className="text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-300">{value}</p>
+        <p className="text-base sm:text-lg break-words font-bold text-foreground group-hover:text-primary transition-colors duration-300">{value}</p>
       </div>
     </div>
   );

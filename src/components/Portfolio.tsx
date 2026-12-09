@@ -1,10 +1,6 @@
 
-import { useState, useCallback } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import AutoPlay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Maximize2 } from "lucide-react";
 
 /* ================= IMAGES ================= */
 
@@ -70,106 +66,59 @@ const projects: Project[] = [
   { title: "Urban Streetwear", category: "Fashion", image: urban },
 ];
 
-/* ================= COMPONENT ================= */
-
 export function Portfolio() {
-  const { ref, isVisible } = useScrollAnimation();
   const [activeImage, setActiveImage] = useState<string | null>(null);
-
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { 
-      loop: true, 
-      align: "start",
-      slidesToScroll: 1,
-      containScroll: "trimSnaps"
-    }, 
-    [AutoPlay({ delay: 3000, stopOnInteraction: true })]
-  );
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
+  const [cat, setCat] = useState("All");
+  const groups: Record<string, string[]> = {
+    All: [],
+    Food: ["Food Advertising", "Food Branding", "Menu Design"],
+    Automotive: ["Automotive", "Sports Visual"],
+    Luxury: ["Luxury Branding", "Luxury Motion", "Luxury Visual", "Luxury Design", "Fashion", "Product Advertising"],
+    Energy: ["Energy Visual", "Brand Concept", "Advertising", "Motion Visual", "Energy Campaign", "Branding"],
+    Illustration: ["Concept Art", "Illustration"],
+  };
+  const shown = cat === "All" ? projects : projects.filter((p) => groups[cat].includes(p.category));
   return (
     <>
-      <section id="portfolio" className="py-24 md:py-32 overflow-hidden bg-white/[0.02]">
-        <div
-          ref={ref}
-          className={`transition-all duration-1000 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-          }`}
-        >
-          {/* Header */}
-          <div className="container mx-auto px-6 mb-16 flex flex-col md:flex-row items-end justify-between gap-8">
-            <div className="text-left">
-              <span className="text-primary text-xs tracking-[0.3em] uppercase font-bold">
-                Selected Projects
-              </span>
-              <h2 className="text-3xl md:text-6xl font-display font-bold mt-4 tracking-tight">
-                Creative Portfolio
-              </h2>
-              <div className="w-16 h-1 bg-gradient-to-r from-primary to-accent mt-8 rounded-full" />
-            </div>
-
-            {/* Navigation Arrows */}
-            <div className="flex gap-4">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={scrollPrev}
-                  className="rounded-full w-10 h-10 md:w-14 md:h-14 border-white/10 bg-white/5 backdrop-blur-md hover:bg-primary hover:text-white transition-all duration-300"
-                >
-                  <ChevronLeft className="h-5 w-5 md:h-6 md:w-6" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={scrollNext}
-                  className="rounded-full w-10 h-10 md:w-14 md:h-14 border-white/10 bg-white/5 backdrop-blur-md hover:bg-primary hover:text-white transition-all duration-300"
-                >
-                  <ChevronRight className="h-5 w-5 md:h-6 md:w-6" />
-                </Button>
-            </div>
+      <section id="portfolio" className="py-16 md:py-24 bg-white/[0.02]">
+        <div className="container mx-auto px-6">
+          <div className="mb-10 text-center">
+            <span className="text-primary text-xs tracking-[0.3em] uppercase font-bold">Selected Projects</span>
+            <h2 className="text-3xl md:text-6xl font-display font-bold mt-4 tracking-tight">Creative Portfolio</h2>
+            <div className="w-16 h-1 bg-gradient-to-r from-primary to-accent mt-6 mx-auto rounded-full" />
           </div>
-
-          {/* Carousel */}
-          <div className="relative px-6">
-            <div className="embla overflow-hidden" ref={emblaRef}>
-              <div className="embla__container flex -ml-6">
-                {projects.map((project, index) => (
-                  <div key={index} className="embla__slide flex-[0_0_85%] sm:flex-[0_0_50%] lg:flex-[0_0_33.33%] xl:flex-[0_0_480px] pl-4 sm:pl-6">
-                    <PortfolioCard
-                      project={project}
-                      onClick={() => setActiveImage(project.image)}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {Object.keys(groups).map((k) => (
+              <button
+                key={k}
+                onClick={() => setCat(k)}
+                className={`rounded-full px-5 py-2 text-sm font-bold border transition-colors ${cat === k ? "bg-primary text-white border-primary" : "border-white/10 text-muted-foreground hover:text-primary"}`}
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+            {shown.map((project) => (
+              <PortfolioCard key={project.title} project={project} onClick={() => setActiveImage(project.image)} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Lightbox */}
       {activeImage && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10
-          bg-background/95 backdrop-blur-xl animate-fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 bg-background/95 backdrop-blur-xl animate-fade-in"
           onClick={() => setActiveImage(null)}
         >
-          <div className="relative max-w-7xl w-full h-full flex items-center justify-center cursor-zoom-out group">
-            <img 
-              src={activeImage} 
-              className="max-w-full max-h-full rounded-2xl shadow-glow-lg border border-white/10 object-contain animate-scale-in" 
+          <div className="relative max-w-7xl w-full h-full flex items-center justify-center cursor-zoom-out">
+            <img
+              src={activeImage}
+              className="max-w-full max-h-full rounded-2xl shadow-glow-lg border border-white/10 object-contain animate-scale-in"
               alt="Project View"
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
             />
-            {/* Remove download link as per user request */}
           </div>
         </div>
       )}
@@ -177,50 +126,17 @@ export function Portfolio() {
   );
 }
 
-function PortfolioCard({
-  project,
-  onClick,
-}: {
-  project: Project;
-  onClick: () => void;
-}) {
+function PortfolioCard({ project, onClick }: { project: Project; onClick: () => void }) {
   return (
-    <div
-      onClick={onClick}
-      className="group cursor-pointer relative"
-    >
-      {/* Dynamic Background Glow */}
-      <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 to-accent/30 rounded-[3rem] blur-2xl opacity-0 group-hover:opacity-100 transition-all duration-700 pointer-events-none" />
-      
-      <div className="relative aspect-square sm:aspect-[4/3] rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden border border-white/5 
-        shadow-2xl transition-all duration-500 group-hover:shadow-primary/40 group-hover:border-primary/40 z-10">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-1000
-          group-hover:scale-110"
-        />
-        
-        {/* Animated Glow Border - Premium touch */}
-        <div className="absolute inset-0 rounded-[1.5rem] md:rounded-[2.5rem] p-[1.5px] bg-gradient-to-br from-primary via-accent to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-          <div className="w-full h-full rounded-[1.4rem] md:rounded-[2.4rem] bg-background/50" />
-        </div>
-
-        {/* Hover Overlay - More visible on mobile since there is no hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent
-          opacity-100 sm:opacity-0 group-hover:opacity-100 transition-all duration-500
-          p-6 md:p-8 flex flex-col justify-end">
-          <div className="translate-y-0 sm:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-            <span className="text-primary text-[10px] sm:text-xs uppercase tracking-widest font-bold mb-1 sm:mb-2 block">
-              {project.category}
-            </span>
-            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight">
-              {project.title}
-            </h3>
-          </div>
-        </div>
+    <button onClick={onClick} className="group relative block w-full aspect-[4/5] overflow-hidden rounded-2xl border border-white/5 text-left">
+      <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/85 to-transparent">
+        <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-black">{project.category}</p>
+        <p className="text-sm md:text-base font-display font-bold text-white leading-tight">{project.title}</p>
       </div>
-    </div>
+      <span className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+        <Maximize2 className="h-4 w-4" />
+      </span>
+    </button>
   );
 }
