@@ -28,8 +28,6 @@ import kinjiClass from "@/assets/portfolio/Kinji Class – Luxury Motion.webp";
 import kinjiClass_t from "@/assets/portfolio/thumbs/Kinji Class – Luxury Motion.webp";
 import palestine from "@/assets/portfolio/Palestine Lemon Soda Social Campaign.webp";
 import palestine_t from "@/assets/portfolio/thumbs/Palestine Lemon Soda Social Campaign.webp";
-import personalBrand from "@/assets/portfolio/Personal Brand – Artistic Touches.webp";
-import personalBrand_t from "@/assets/portfolio/thumbs/Personal Brand – Artistic Touches.webp";
 import sushi from "@/assets/portfolio/Premium Sushi Experience.webp";
 import sushi_t from "@/assets/portfolio/thumbs/Premium Sushi Experience.webp";
 import ramen from "@/assets/portfolio/Ramen Rush Menu.webp";
@@ -77,7 +75,6 @@ const projects: Project[] = [
   { title: "Iconic Drop Limited Edition", category: "Luxury Branding", image: iconicDrop, thumb: iconicDrop_t },
   { title: "Kinji Class Luxury Motion", category: "Luxury Motion", image: kinjiClass, thumb: kinjiClass_t },
   { title: "Palestine Lemon Soda", category: "Social Campaign", image: palestine, thumb: palestine_t },
-  { title: "Personal Brand Touches", category: "Personal Branding", image: personalBrand, thumb: personalBrand_t },
   { title: "Premium Sushi Experience", category: "Food Branding", image: sushi, thumb: sushi_t },
   { title: "Ramen Rush Menu", category: "Menu Design", image: ramen, thumb: ramen_t },
   { title: "Red Bull Electric Power", category: "Energy Visual", image: redbullElectric, thumb: redbullElectric_t },
