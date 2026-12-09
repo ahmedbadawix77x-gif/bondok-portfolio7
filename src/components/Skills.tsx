@@ -36,13 +36,13 @@ const skills: Skill[] = [
     icon: Sparkles,
     name: "Branding",
     description: "Strategic storytelling through visual systems that define and elevate brand perception.",
-    color: "from-purple-500/20 to-pink-500/20",
+    color: "from-orange-500/20 to-amber-400/20",
   },
   {
     icon: Palette,
     name: "Visual Identity",
     description: "Developing cohesive design languages that ensure consistency across all brand touchpoints.",
-    color: "from-indigo-500/20 to-purple-500/20",
+    color: "from-red-500/20 to-orange-500/20",
   },
   {
     icon: Type,

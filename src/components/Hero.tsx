@@ -53,7 +53,7 @@ export function Hero() {
             <h1 className="font-display font-black leading-[1.1] tracking-tighter">
               <span className="block text-4xl md:text-5xl lg:text-6xl text-foreground">
                 Hello, I'm{" "}
-                <span className="bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent animate-gradient">
+                <span className="bg-gradient-to-r from-primary via-orange-400 to-accent bg-clip-text text-transparent animate-gradient">
                   Ahmed
                 </span>
               </span>

@@ -10,61 +10,43 @@
 /* ========== TOKENS ========== */
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 240 10% 10%;
+    --background: 40 33% 95%;
+    --foreground: 30 15% 8%;
 
-    --primary: 262 83% 58%;
-    --accent: 280 70% 60%;
+    --primary: 16 92% 50%;
+    --accent: 38 95% 52%;
 
-    --secondary: 240 5% 96%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --secondary: 40 20% 90%;
+    --muted: 40 20% 90%;
+    --muted-foreground: 30 8% 38%;
 
-    --border: 240 6% 90%;
-    --radius: 0.75rem;
+    --border: 35 15% 80%;
+    --radius: 0.375rem;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg,
-        hsl(262 83% 58%),
-        hsl(280 70% 60%),
-        hsl(340 80% 65%));
+    --gradient-primary: linear-gradient(135deg, hsl(16 92% 50%), hsl(30 95% 52%), hsl(42 95% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(40 33% 95%), hsl(36 40% 92%), hsl(30 40% 94%));
+    --gradient-text: linear-gradient(135deg, hsl(16 92% 50%), hsl(38 95% 50%));
 
-    --gradient-hero: linear-gradient(135deg,
-        hsl(240 100% 98%),
-        hsl(280 60% 96%),
-        hsl(340 60% 96%));
-
-    --gradient-text: linear-gradient(135deg,
-        hsl(262 83% 58%),
-        hsl(340 80% 55%));
-
-    /* Glow Levels */
-    --glow-sm: 0 0 20px hsl(var(--primary) / 0.25);
-    --glow-md: 0 0 40px hsl(var(--primary) / 0.35);
-    --glow-lg: 0 0 80px hsl(var(--primary) / 0.45);
+    --glow-sm: 0 0 20px hsl(var(--primary) / 0.22);
+    --glow-md: 0 0 40px hsl(var(--primary) / 0.3);
+    --glow-lg: 0 0 80px hsl(var(--primary) / 0.38);
   }
 
   .dark {
-    --background: 240 10% 6%;
-    --foreground: 0 0% 95%;
+    --background: 30 8% 6%;
+    --foreground: 40 30% 92%;
 
-    --primary: 265 80% 70%;
-    --accent: 280 70% 65%;
+    --primary: 16 100% 56%;
+    --accent: 38 100% 58%;
 
-    --secondary: 240 5% 15%;
-    --muted: 240 5% 15%;
-    --muted-foreground: 240 4% 60%;
+    --secondary: 30 6% 12%;
+    --muted: 30 6% 12%;
+    --muted-foreground: 35 8% 62%;
 
-    --border: 240 5% 18%;
+    --border: 30 6% 18%;
 
-    --gradient-hero: linear-gradient(135deg,
-        hsl(240 10% 6%),
-        hsl(260 20% 10%),
-        hsl(280 15% 8%));
-
-    --gradient-text: linear-gradient(135deg,
-        hsl(265 80% 70%),
-        hsl(340 70% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(30 8% 6%), hsl(24 14% 8%), hsl(20 10% 6%));
+    --gradient-text: linear-gradient(135deg, hsl(16 100% 58%), hsl(40 100% 60%));
   }
 
   body {
@@ -413,18 +395,32 @@
 }
 /* intro */
 .bdintro{display:none}
-.intro-on .bdintro{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#2a1250 0%,#170a2e 58%,#0b0518 100%);animation:bdOut .4s cubic-bezier(.6,0,.4,1) 1s forwards}
+.intro-on .bdintro{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#2a1408 0%,#150a05 58%,#0a0604 100%);animation:bdOut .4s cubic-bezier(.6,0,.4,1) 1s forwards}
 .bdintro__stage{display:flex;flex-direction:column;align-items:center;clip-path:inset(48.5% 0 48.5% 0);transform:scale(1.16);opacity:0;filter:drop-shadow(0 6px 22px rgba(0,0,0,.5))}
 .intro-on .bdintro__stage{animation:bdMask .42s cubic-bezier(.2,.8,.2,1) both}
 .bdintro__line{overflow:hidden;padding:0 .1em}.bdintro__w{display:block;transform:translateY(112%)}
-.bdintro__w--1{font-family:'Alexandria',sans-serif;font-weight:900;line-height:1.3;font-size:clamp(3.4rem,15vw,9.5rem);letter-spacing:-.01em;background:linear-gradient(112deg,#7c2ad6 0%,#c58bff 28%,#f7ecff 42%,#c58bff 50%,#7c2ad6 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.bdintro__w--2{font-family:'Almarai',sans-serif;font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.7rem,1.6vw,1.05rem);color:#d9bdff;line-height:1.8;padding-inline-start:.42em}
+.bdintro__w--1{font-family:'Alexandria',sans-serif;font-weight:900;line-height:1.3;font-size:clamp(3.4rem,15vw,9.5rem);letter-spacing:-.01em;background:linear-gradient(112deg,#ff4d12 0%,#ffb35c 28%,#fff3e0 42%,#ffb35c 50%,#ff4d12 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.bdintro__w--2{font-family:'Almarai',sans-serif;font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.7rem,1.6vw,1.05rem);color:#ffc9a0;line-height:1.8;padding-inline-start:.42em}
 .intro-on .bdintro__w--1{animation:bdWipe .34s cubic-bezier(.2,.85,.2,1) .18s both,bdSheen .6s ease-in-out .6s both}
 .intro-on .bdintro__w--2{animation:bdWipe .34s cubic-bezier(.2,.85,.2,1) .34s both}
-.bdintro__rule{width:0;height:2px;margin-top:.5em;background:linear-gradient(90deg,transparent,#9333ea 18%,#f1dcff 50%,#9333ea 82%,transparent)}
+.bdintro__rule{width:0;height:2px;margin-top:.5em;background:linear-gradient(90deg,transparent,#ff4d12 18%,#ffe6cc 50%,#ff4d12 82%,transparent)}
 .intro-on .bdintro__rule{animation:bdRule .3s ease .58s both}
 @keyframes bdMask{0%{clip-path:inset(48.5% 0 48.5% 0);transform:scale(1.16);opacity:1}100%{clip-path:inset(0);transform:scale(1);opacity:1}}
 @keyframes bdWipe{to{transform:translateY(0)}}@keyframes bdRule{to{width:min(56vw,680px)}}@keyframes bdSheen{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes bdOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.bdintro{display:none!important}}
 html,body{overflow-x:clip}
+
+/* ===== new direction: warm editorial ===== */
+[class*="rounded-["]{border-radius:.5rem!important}
+body{background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px}
+.marquee{overflow:hidden;background:hsl(var(--primary));color:#120904;border-block:2px solid #120904;transform:rotate(-1.2deg);margin:2.5rem -2rem;padding:.9rem 0;box-shadow:0 12px 40px rgba(255,77,18,.25)}
+.marquee__t{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee__t span{font-family:'Alexandria',sans-serif;font-weight:900;font-size:clamp(1.1rem,3vw,2rem);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding-inline:1.1rem}
+.marquee__t i{font-style:normal;opacity:.55}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee__t{animation:none}}
+.idx{font-family:'Alexandria',sans-serif;font-weight:900;color:hsl(var(--primary));font-size:.75rem;letter-spacing:.2em}
+.card-sharp{position:relative;overflow:hidden;border:1px solid hsl(var(--border));background:hsl(var(--secondary))}
+.card-sharp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(255,77,18,.0));transition:background .4s}
+.card-sharp:hover::after{background:linear-gradient(transparent 20%,rgba(255,77,18,.55))}
