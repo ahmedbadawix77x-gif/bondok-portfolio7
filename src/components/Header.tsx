@@ -34,7 +34,7 @@ export function Header() {
       <div className="container mx-auto px-6">
         <nav className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="group relative flex items-center" aria-label="Bondok - home"><img src="/logo.svg" alt="Bondok" className="h-11 w-auto" height={44} /></Link>
+          <Link to="/" className="group relative flex items-center" aria-label="Bondok - home"><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Bondok" className="h-11 w-auto" height={44} /></Link>
 
           {/* Desktop Navigation - More Minimal */}
           <div className="hidden md:flex items-center gap-6">

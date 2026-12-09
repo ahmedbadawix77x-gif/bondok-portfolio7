@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo */}
-          <Link to="/" aria-label="Bondok - home"><img src="/logo-white.svg" alt="Bondok" className="h-16 w-auto" height={64} /></Link>
+          <Link to="/" aria-label="Bondok - home"><img src={`${import.meta.env.BASE_URL}logo-white.svg`} alt="Bondok" className="h-16 w-auto" height={64} /></Link>
 
           {/* Social Links */}
           <div className="flex items-center gap-5">
