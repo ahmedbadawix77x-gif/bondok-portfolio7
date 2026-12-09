@@ -419,10 +419,8 @@
 .bdintro__line{overflow:hidden;padding:0 .1em}.bdintro__w{display:block;transform:translateY(112%)}
 .bdintro__w--1{font-family:'Alexandria',sans-serif;font-weight:900;line-height:1.3;font-size:clamp(3.4rem,15vw,9.5rem);letter-spacing:-.01em;background:linear-gradient(112deg,#7c2ad6 0%,#c58bff 28%,#f7ecff 42%,#c58bff 50%,#7c2ad6 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .bdintro__w--2{font-family:'Almarai',sans-serif;font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.7rem,1.6vw,1.05rem);color:#d9bdff;line-height:1.8;padding-inline-start:.42em}
-.bdintro__w--sig{font-family:'Almarai',sans-serif;font-weight:300;font-size:clamp(1.1rem,3.4vw,2rem);color:#c58bff;opacity:.85;line-height:1.5}
 .intro-on .bdintro__w--1{animation:bdWipe .34s cubic-bezier(.2,.85,.2,1) .18s both,bdSheen .6s ease-in-out .6s both}
 .intro-on .bdintro__w--2{animation:bdWipe .34s cubic-bezier(.2,.85,.2,1) .34s both}
-.intro-on .bdintro__w--sig{animation:bdWipe .34s cubic-bezier(.2,.85,.2,1) .5s both}
 .bdintro__rule{width:0;height:2px;margin-top:.5em;background:linear-gradient(90deg,transparent,#9333ea 18%,#f1dcff 50%,#9333ea 82%,transparent)}
 .intro-on .bdintro__rule{animation:bdRule .3s ease .58s both}
 @keyframes bdMask{0%{clip-path:inset(48.5% 0 48.5% 0);transform:scale(1.16);opacity:1}100%{clip-path:inset(0);transform:scale(1);opacity:1}}
