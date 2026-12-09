@@ -30,19 +30,19 @@ const skills: Skill[] = [
     image: aiIcon,
     name: "Adobe Illustrator",
     description: "Precision vector graphics, scalable logo systems & detailed brand asset creation.",
-    color: "from-orange-500/20 to-yellow-500/20",
+    color: "from-sky-500/20 to-blue-400/20",
   },
   {
     icon: Sparkles,
     name: "Branding",
     description: "Strategic storytelling through visual systems that define and elevate brand perception.",
-    color: "from-orange-500/20 to-amber-400/20",
+    color: "from-amber-300/20 to-orange-300/20",
   },
   {
     icon: Palette,
     name: "Visual Identity",
     description: "Developing cohesive design languages that ensure consistency across all brand touchpoints.",
-    color: "from-red-500/20 to-orange-500/20",
+    color: "from-sky-400/20 to-amber-300/20",
   },
   {
     icon: Type,

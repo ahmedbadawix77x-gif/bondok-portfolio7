@@ -7,7 +7,7 @@ export function Layout({ children, top = true }: { children: ReactNode; top?: bo
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       <Header />
       <main className={top ? "pt-16" : ""}>{children}</main>
       <Footer />

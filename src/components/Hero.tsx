@@ -1,15 +1,14 @@
 import { Mail, Download, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import profilePhoto from "@/assets/profile-photo.jpg";
+import profilePhoto from "@/assets/hero-portrait.jpg";
 
 export function Hero() {
   return (
     <section
       id="home"
       className="relative min-h-[92vh] flex items-center justify-center overflow-hidden
-      bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))]
-      from-primary/5 via-background to-background"
+"
     >
       {/* ===== 3D Floating Aesthetic Shapes ===== */}
       <div className="absolute inset-0 pointer-events-none">
@@ -53,7 +52,7 @@ export function Hero() {
             <h1 className="font-display font-black leading-[1.1] tracking-tighter">
               <span className="block text-4xl md:text-5xl lg:text-6xl text-foreground">
                 Hello, I'm{" "}
-                <span className="bg-gradient-to-r from-primary via-orange-400 to-accent bg-clip-text text-transparent animate-gradient">
+                <span className="bg-gradient-to-r from-primary via-sky-300 to-accent bg-clip-text text-transparent animate-gradient">
                   Ahmed
                 </span>
               </span>
@@ -123,7 +122,7 @@ export function Hero() {
               {/* Dynamic Image Glow */}
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-[100px] opacity-20 group-hover:opacity-60 transition-opacity duration-700 animate-pulse" />
               
-              <div className="relative w-64 h-64 md:w-[440px] md:h-[440px] rounded-[3.5rem] overflow-hidden
+              <div className="relative portrait w-60 md:w-[380px]
                 border border-white/5 shadow-2xl transition-all duration-700
                 group-hover:rounded-[2.5rem] group-hover:scale-[1.01] group-hover:border-primary/30">
                 
@@ -133,7 +132,7 @@ export function Hero() {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-80" />
+                
                 
                 <div className="absolute top-8 right-8 p-3.5 rounded-2xl bg-white/10 backdrop-blur-2xl border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 shadow-glow-sm">
                   <Play className="h-5 w-5 text-white fill-white animate-pulse" />
