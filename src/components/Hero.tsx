@@ -1,7 +1,8 @@
 import { Mail, Download, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import profilePhoto from "@/assets/hero-portrait.jpg";
+import profilePhoto from "@/assets/hero-portrait-920.webp";
+import profilePhoto460 from "@/assets/hero-portrait-460.webp";
 
 export function Hero() {
   return (
@@ -127,7 +128,7 @@ export function Hero() {
                 group-hover:rounded-[2.5rem] group-hover:scale-[1.01] group-hover:border-primary/30">
                 
                 <img
-                  src={profilePhoto}
+                  src={profilePhoto} srcSet={`${profilePhoto460} 460w, ${profilePhoto} 920w`} sizes="(min-width:768px) 380px, 240px" width={920} height={1226} fetchPriority="high" decoding="async"
                   alt="Ahmed - Visual Alchemist"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />

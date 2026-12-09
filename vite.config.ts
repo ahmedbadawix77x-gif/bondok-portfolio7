@@ -4,7 +4,7 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: "/bondok-portfolio7/",
+  base: process.env.VERCEL ? "/" : "/bondok-portfolio7/",
   server: {
     host: "::",
     port: 8080,

@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import a from "@/assets/portfolio/911 GTR Precision.webp";
-import b from "@/assets/portfolio/Burger Blast Campaign.webp";
-import c from "@/assets/portfolio/Premium Sushi Experience.webp";
-import d from "@/assets/portfolio/Red Bull Neon Energy Concept.webp";
-import e from "@/assets/portfolio/Epic Fantasy Illustration.webp";
-import f from "@/assets/portfolio/Sauvage Noir.webp";
+import a from "@/assets/portfolio/thumbs/911 GTR Precision.webp";
+import b from "@/assets/portfolio/thumbs/Burger Blast Campaign.webp";
+import c from "@/assets/portfolio/thumbs/Premium Sushi Experience.webp";
+import d from "@/assets/portfolio/thumbs/Red Bull Neon Energy Concept.webp";
+import e from "@/assets/portfolio/thumbs/Epic Fantasy Illustration.webp";
+import f from "@/assets/portfolio/thumbs/Sauvage Noir.webp";
 
 const items = [
   { t: "911 GTR Precision", c: "Automotive", i: a },
@@ -26,7 +26,7 @@ export function Featured() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
           {items.map((x, n) => (
             <Link to="/work" key={x.t} className="group card-sharp block aspect-[4/5]">
-              <img src={x.i} alt={x.t} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src={x.i} alt={x.t} loading="lazy" decoding="async" width={560} height={700} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute z-10 inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="idx">0{n + 1} / {x.c}</p>
                 <p className="text-sm md:text-base font-display font-bold text-white">{x.t}</p>

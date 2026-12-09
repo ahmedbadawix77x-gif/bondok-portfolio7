@@ -8,8 +8,8 @@ import {
   Type,
   Droplet,
 } from "lucide-react";
-import psIcon from "@/assets/icons/adobe-photoshop.jpg";
-import aiIcon from "@/assets/icons/adobe-illustrator-8515160_640.png";
+import psIcon from "@/assets/icons/adobe-photoshop.webp";
+import aiIcon from "@/assets/icons/adobe-illustrator-8515160_640.webp";
 
 type Skill = {
   icon?: LucideIcon;
@@ -134,7 +134,7 @@ function SkillCard({
         overflow-hidden group-hover:scale-110 transition-all duration-500 
         shadow-xl shadow-black/20 backdrop-blur-md">
         {image ? (
-          <img src={image} alt={name} className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={image} alt={name} className="w-full h-full object-cover" />
         ) : (
           Icon && <Icon className="w-8 h-8" />
         )}
